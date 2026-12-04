@@ -1,0 +1,26 @@
+# Dependências do Dashboard ODS 13
+# Testado no Windows com Python 3.14.6
+# Versões fixadas a partir do ambiente onde o projeto roda
+
+# Dashboard
+streamlit==1.64.0
+pandas==3.0.6
+numpy==2.5.3
+plotly==7.1.0
+requests==2.34.2
+
+# API
+fastapi==0.163.1
+uvicorn==0.53.0
+pydantic==2.14.3
+
+# Coleta de notícias
+selenium==4.52.0
+webdriver-manager==4.1.2
+beautifulsoup4==4.15.0
+
+# Modelo de IA local
+torch==2.15.0
+transformers==5.23.0
+sentencepiece==0.2.3
+tiktoken==0.14.0
