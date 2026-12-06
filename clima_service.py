@@ -30,6 +30,9 @@ VARIAVEIS = {
     "precipitation_sum": "Chuva_mm",
 }
 
+# Colunas com números, usadas no arredondamento
+COLUNAS_NUMERICAS = ["Temperatura", "Temp_Maxima", "Umidade", "Chuva_mm"]
+
 # Limites que defini como referência para marcar um dia como alerta
 LIMITE_CALOR = 32.0  # temperatura máxima do dia, em °C
 LIMITE_CHUVA = 50.0  # chuva acumulada no dia, em mm
@@ -59,7 +62,9 @@ def coletar_clima(dias=14):
     """Busca todas as cidades, junta numa tabela só e salva em data/clima.csv."""
     tabelas = [buscar_cidade(nome, lat, lon, dias) for nome, (lat, lon) in CIDADES.items()]
     df = pd.concat(tabelas, ignore_index=True)
-    df = df[["Data", "Cidade", "Temperatura", "Temp_Maxima", "Umidade", "Chuva_mm"]].round(1)
+    df = df[["Data", "Cidade"] + COLUNAS_NUMERICAS]
+    # Arredondo só as colunas com números, porque a coluna Data não aceita round()
+    df[COLUNAS_NUMERICAS] = df[COLUNAS_NUMERICAS].round(1)
 
     os.makedirs("data", exist_ok=True)
     df.to_csv(CAMINHO_CSV, index=False, encoding="utf-8")

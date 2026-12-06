@@ -1,0 +1,3 @@
+[client]
+# Esconde o botão "Deploy" do topo da tela
+toolbarMode = "viewer"
