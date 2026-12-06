@@ -33,28 +33,44 @@ CORES_NUVEM = ["#4E79A7", "#F28E2B", "#59A14F", "#E15759", "#76B7B2"]
 LARGURA_NUVEM = 1000  # largura usada para organizar as palavras (em pixels)
 
 
-def mostrar_erro_api(resposta):
-    """Mostra a mensagem de erro padronizada que a API devolve."""
+class ErroDaApi(Exception):
+    """Erro devolvido pela API. Como a função do cache levanta esse erro, a resposta ruim não fica guardada."""
+
+
+def texto_erro_api(resposta):
+    """Monta a mensagem de erro padronizada que a API devolve."""
     try:
         mensagem = resposta.json().get("mensagem", resposta.text)
     except ValueError:
         mensagem = resposta.text
-    st.error(f"Erro {resposta.status_code}: {mensagem}")
+    return f"Erro {resposta.status_code}: {mensagem}"
+
+
+def mostrar_erro_api(resposta):
+    """Mostra a mensagem de erro padronizada que a API devolve."""
+    st.error(texto_erro_api(resposta))
+
+
+# Guarda a lista por 5 minutos para não chamar a API a cada clique na página
+@st.cache_data(ttl=300, show_spinner=False)
+def consultar_noticias():
+    """Consulta a rota GET /noticias da API e devolve a lista de notícias."""
+    resposta = requests.get(f"{URL_API}/noticias", timeout=10)
+    if resposta.status_code != 200:
+        raise ErroDaApi(texto_erro_api(resposta))
+    return resposta.json()["dados"]
 
 
 def buscar_noticias():
-    """Consulta a rota GET /noticias da API e devolve a lista de notícias."""
+    """Devolve a lista de notícias (do cache ou da API). Se der erro, mostra a mensagem e devolve None."""
     try:
-        resposta = requests.get(f"{URL_API}/noticias", timeout=10)
+        return consultar_noticias()
     except requests.exceptions.ConnectionError:
         st.error("Não foi possível conectar à API. Abra outro terminal e rode: uvicorn api:app")
         return None
-
-    if resposta.status_code != 200:
-        mostrar_erro_api(resposta)
+    except ErroDaApi as erro:
+        st.error(str(erro))
         return None
-
-    return resposta.json()["dados"]
 
 
 def enviar_noticia(titulo, fonte):
@@ -73,6 +89,8 @@ def enviar_noticia(titulo, fonte):
         mostrar_erro_api(resposta)
         return False
 
+    # A lista guardada ficou desatualizada, então apago para a notícia nova aparecer na tabela
+    consultar_noticias.clear()
     st.sidebar.success(resposta.json()["mensagem"])
     return True
 
@@ -171,6 +189,10 @@ with st.sidebar.form("form_noticia", clear_on_submit=True):
 if enviar:
     enviar_noticia(titulo, fonte)
 
+# Força uma nova consulta à API (útil depois de rodar o coleta_dados.py de novo)
+if st.sidebar.button("🔄 Atualizar notícias"):
+    consultar_noticias.clear()
+
 # ---------------- LISTAGEM (GET) ----------------
 noticias = buscar_noticias()
 
@@ -194,10 +216,21 @@ if noticias:
         "Passe o mouse sobre uma palavra para ver a contagem."
     )
 
+    # Os filtros escolhidos ficam guardados no session_state, então continuam iguais
+    # se eu for para outra página e voltar (o Streamlit apaga o estado dos widgets ao trocar de página)
     filtro1, filtro2 = st.columns(2)
     fontes = ["Todas"] + sorted(df_noticias["Fonte"].unique())
-    fonte_nuvem = filtro1.selectbox("Fonte das notícias:", fontes)
-    qtd_palavras = filtro2.slider("Quantidade de palavras:", min_value=10, max_value=60, value=30, step=5)
+    fonte_guardada = st.session_state.get("nuvem_fonte", "Todas")
+    posicao_fonte = fontes.index(fonte_guardada) if fonte_guardada in fontes else 0
+
+    fonte_nuvem = filtro1.selectbox("Fonte das notícias:", fontes, index=posicao_fonte, key="campo_nuvem_fonte")
+    qtd_palavras = filtro2.slider(
+        "Quantidade de palavras:", min_value=10, max_value=60,
+        value=st.session_state.get("nuvem_qtd", 30), step=5, key="campo_nuvem_qtd",
+    )
+
+    st.session_state["nuvem_fonte"] = fonte_nuvem
+    st.session_state["nuvem_qtd"] = qtd_palavras
 
     df_nuvem = df_noticias
     if fonte_nuvem != "Todas":
