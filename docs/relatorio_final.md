@@ -100,7 +100,7 @@ Todas as medições abaixo foram feitas na minha máquina (Intel Core i5-1235U, 
 Esses tempos são só do modelo escrevendo o texto. Não incluem a classificação das notícias nem a busca do clima. Cada execução, com data, hora, foco, tempo e texto gerado, está registrada em `data/historico_resumos.csv`, que guarda as duas versões.
 
 - **Conferência dos dados:** no foco alertas da versão 2, os 4 dias de calor do Rio de Janeiro citados no resumo (23/11, 24/11, 25/11 e 02/12) bateram com a tabela "Alertas do Período" da página de indicadores. Das 14 notícias, 3 estavam em Alerta.
-- **Compatibilidade (TP5):** `pip check` sem conflitos com as versões fixadas no `requirements.txt` (Python 3.14.6, Windows).
+- **Compatibilidade:** `pip check` sem conflitos com as versões fixadas no `requirements.txt` (Python 3.14.6, Windows). Rodei de novo em 06/12/2026.
 - **Prints:** as telas do dashboard, do Swagger e dos terminais estão em `docs/prints/`.
 
 ## 7. Insights gerados e impacto (ESG e ODS 13)
@@ -119,4 +119,4 @@ Com os dados de 06/12/2026, o painel mostrou 4 dias de calor acima de 32 °C, to
 - **Limites de alerta:** os valores de 32 °C e 50 mm são referências que defini para o projeto, não são limites oficiais.
 - **Medições de uma coleta só:** os números deste relatório vêm de uma única coleta e de uma única máquina, em 06/12/2026. Os portais mudam as manchetes o tempo todo, então outra coleta traz contagens diferentes.
 - **Sem comparação entre modelos generativos:** escolhi o Qwen2.5-0.5B pelos critérios da seção 3 e não comparei com outros modelos de resumo.
-- **Fora do ar:** o projeto não está online. Ele precisa de dois modelos de IA na memória ao mesmo tempo, e os serviços gratuitos de hospedagem que avaliei não comportam isso. A explicação está no README.
+- **Fora do ar:** o projeto não está online. Ele precisa de dois modelos de IA na memória ao mesmo tempo, o que passa do limite de memória do Streamlit Community Cloud (2,7 GB), e o Hugging Face Spaces exigiria Docker e plano pago. A explicação está no README.

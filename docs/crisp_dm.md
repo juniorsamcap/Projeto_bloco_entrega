@@ -52,7 +52,7 @@ Limitações que continuam: o modelo de 0,5 bilhão de parâmetros escreve inter
 
 O projeto roda localmente, com a API em um terminal (`uvicorn api:app`) e o dashboard em outro (`streamlit run app.py`). As instruções passo a passo estão no `README.md`.
 
-Não coloquei online porque a API carrega dois modelos de IA na CPU. Os serviços gratuitos de hospedagem que avaliei têm pouca memória para isso. O detalhe está no README.
+Não coloquei online porque a API carrega dois modelos de IA na CPU. O Streamlit Community Cloud limita a memória a 2,7 GB, e o Hugging Face Spaces exigiria Docker e plano pago. O detalhe está no README.
 
 ## Iterações
 

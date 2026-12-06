@@ -50,29 +50,4 @@ Todos os resultados abaixo foram medidos por mim, rodando o projeto na minha má
 | Identificar dias de alerta no clima | Comparei os dias citados no resumo com a tabela "Alertas do Período" da página de indicadores | todos os dias acima de 32 °C ou 50 mm aparecem | 4 dias de calor, todos no Rio de Janeiro (23/11, 24/11, 25/11 e 02/12), iguais nas duas telas |
 | Classificar todas as notícias | Cliquei em "Analisar todas as notícias" na página de análise | 100% das manchetes com sentimento | 14 de 14 classificadas; 3 em Alerta |
 | Gerar o resumo em tempo aceitável na CPU | Li o tempo do modelo no histórico de resumos | até 60 s por resumo | Versão 1: de 64,3 s a 76,9 s (não atendeu). Versão 2: geral 32,6 s, alertas 25,1 s e notícias 19,0 s (atendeu) |
-| Resumo sem fatos inventados | Conferi o texto com os dados da tela, nos três focos | nenhuma cidade, número ou manchete inventados | Versão 1 inventou uma cidade. Na versão 2 os fatos são escritos pelo código e os três focos bateram com os dados |
-| Não refazer a classificação à toa | Cronometrei o panorama de 14 notícias duas vezes seguidas | segunda consulta bem mais rápida | 1,6 s na primeira vez e 0,0 s na segunda (cache) |
-| Responder os erros da API no formato padrão | Rodei `python testar_erros.py` com a API ligada | todos os testes com o status esperado | 6 de 6 testes com o status esperado (log em `docs/evidencias/log_testes_erros.md`) |
-
-## Principais Entregáveis do Assessment
-1. Menu lateral com Home e as cinco páginas.
-2. Gráficos interativos em Plotly: série temporal, boxplot, mapa de correlação e nuvem de palavras.
-3. Cache e `session_state` para evitar refazer consultas e para lembrar filtros e resultados ao trocar de página.
-4. Upload de CSV com dados climáticos, com validação, e download dos dados do sistema em CSV, com opção para abrir no Excel em português.
-5. Coleta de notícias com robots.txt, Crawl-delay, pausa mínima, limite de tempo e User-Agent identificado.
-6. Resumo com IA em que o código escreve os fatos e o modelo escreve a interpretação.
-7. Documentação: README com instruções para rodar localmente, CRISP-DM, este Charter, o Data Summary Report e o relatório final.
-
-## Riscos e Limitações
-- O modelo de resumo é pequeno (0,5 bilhão de parâmetros) para caber em 8 GB de RAM sem GPU. Mesmo com os fatos escritos pelo código, a interpretação pode sair genérica ou com pequenos erros de português, então o resumo apoia a decisão e não a substitui.
-- O resumo usa só os títulos das notícias, não o texto completo das matérias.
-- Os limites de alerta (32 °C e 50 mm) são referências que defini para o projeto, não são limites oficiais.
-- Os resultados acima vêm de uma única coleta (06/12/2026) feita em uma máquina só. Outro computador ou outro dia podem dar tempos e contagens diferentes.
-- A solução não está online. Ela precisa de dois modelos de IA na memória ao mesmo tempo e os serviços gratuitos de hospedagem que avaliei não comportam isso. O motivo está no README.
-
-## Histórico de Entregas
-- **TP1/TP2:** Dashboard Streamlit com indicadores de temperatura e umidade por cidade.
-- **TP3:** Arquitetura multipáginas, raspagem com Selenium, API REST com FastAPI e endpoint de preparação de contexto para LLMs.
-- **TP4:** Modelo de IA local para análise de sentimento, Response Models, tratamento de erros e consumo da API pelo dashboard.
-- **TP5:** Clima real, sumarização com LLM local e engenharia de prompt, página de resumo e documentação final.
-- **Assessment:** Menu de navegação, novos gráficos, cache e session_state, upload e download, coleta ética, resumo com fatos escritos pelo código e documentação final (CRISP-DM, Charter, Data Summary e relatório).
+|
