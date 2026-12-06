@@ -388,6 +388,9 @@ def gerar_resumo(pedido: PedidoResumo):
     classifica cada notícia com o modelo de sentimento, monta o prompt e pede para o
     modelo local escrever um resumo com insights e recomendações.
 
+    Os números, as datas e as manchetes em alerta são escritos pelo próprio código, direto dos dados.
+    O modelo escreve só a interpretação (temas e recomendações), porque modelos pequenos erram números.
+
     Focos: **geral**, **alertas** ou **noticias**.
     """
     # 503: o modelo de resumo não carregou
@@ -411,7 +414,8 @@ def gerar_resumo(pedido: PedidoResumo):
 
     # 500: qualquer erro inesperado na geração do texto
     try:
-        resumo, tempo = resumo_service.gerar_resumo(prompt)
+        resumo, tempo = resumo_service.gerar_resumo(prompt, pedido.foco)
+        resumo = resumo_service.completar_resumo(pedido.foco, df_clima, df_alertas, df_noticias, resumo)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Erro ao gerar o resumo com o modelo: {e}")
 
