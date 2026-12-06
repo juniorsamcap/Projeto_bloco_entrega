@@ -1,3 +1,7 @@
 [client]
 # Esconde o botão "Deploy" do topo da tela
 toolbarMode = "viewer"
+
+[server]
+# Tamanho máximo do arquivo enviado, em MB (o padrão do Streamlit é 200)
+maxUploadSize = 5
