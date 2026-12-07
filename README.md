@@ -32,6 +32,89 @@ Os gráficos são todos feitos em **Plotly** (a nuvem de palavras também). Por 
 
 ---
 
+## 🖼️ Prints do projeto
+Tirei todos os prints no meu computador, com o dashboard e a API rodando. Os arquivos ficam na pasta `docs/prints/`.
+
+### Dashboard
+
+**Home e menu lateral**
+
+![Home com o menu lateral](docs/prints/01_menu_home.png)
+
+**Indicadores Climáticos: série temporal das 3 cidades, com os filtros na lateral**
+
+![Indicadores Climáticos, série temporal](docs/prints/02_indicadores_temporal.png)
+
+**Indicadores Climáticos: alertas do período**
+
+![Indicadores Climáticos, alertas do período](docs/prints/02b_indicadores_alertas.png)
+
+**Indicadores Climáticos: estatística (boxplot, mapa de correlação e tabela-resumo)**
+
+![Indicadores Climáticos, estatística](docs/prints/03_indicadores_estatistica.png)
+
+**Notícias e Raspagem: nuvem de palavras das manchetes**
+
+![Nuvem de palavras das manchetes](docs/prints/04_noticias_nuvem.png)
+
+**Notícias e Raspagem: tabela das manchetes coletadas**
+
+![Tabela das manchetes](docs/prints/04b_noticias_tabela.png)
+
+**Upload e Exportação: validação de um CSV de teste (5 linhas lidas, 3 válidas e 2 descartadas)**
+
+![Upload com validação](docs/prints/05_upload_validacao.png)
+
+**Upload e Exportação: exportação dos dados do sistema**
+
+![Exportação dos dados](docs/prints/06_exportacao.png)
+
+**Cache: primeira vez que o panorama é calculado**
+
+![Cache, primeira vez](docs/prints/07_cache_primeira_vez.png)
+
+**Cache: segunda vez, já vindo do cache**
+
+![Cache, segunda vez](docs/prints/08_cache_segunda_vez.png)
+
+**Resumo com IA: resumo gerado**
+
+![Resumo com IA](docs/prints/09_resumo_ia.png)
+
+**Resumo com IA: prompt enviado ao modelo**
+
+![Prompt do resumo](docs/prints/10_resumo_prompt.png)
+
+### API
+
+**Swagger: visão geral das rotas**
+
+![Swagger, visão geral](docs/prints/11_swagger_docs.png)
+
+**Swagger: rota `POST /llm/resumo`**
+
+![Swagger, resumo](docs/prints/11b_swagger_resumo.png)
+
+**Inicialização da API, com os dois modelos carregados**
+
+![Inicialização da API](docs/prints/12_api_inicializacao.png)
+
+**Testes dos erros da API (6 de 6 com o status esperado)**
+
+![Testes de erro](docs/prints/13_terminal_erros.png)
+
+### Coleta e histórico
+
+**Coleta ética de notícias (robots.txt, espera entre acessos e total coletado)**
+
+![Coleta ética](docs/prints/14_coleta_etica.png)
+
+**Histórico de commits do repositório**
+
+![Commits no GitHub](docs/prints/15_commits_github.png)
+
+---
+
 ## 🛠️ Tecnologias
 - **Python 3.14.6** (Windows)
 - **Streamlit** e **Plotly** - dashboard e gráficos
@@ -72,7 +155,8 @@ Projeto_bloco_entrega/
 │   ├── crisp_dm.md              # CRISP-DM: fases e iterações
 │   ├── escolha_modelo.md        # Escolha do modelo de sentimento
 │   ├── relatorio_final.md       # Modelo de resumo, prompt, testes e limitações
-│   └── evidencias/              # Log dos testes de erro da API
+│   ├── evidencias/              # Log dos testes de erro da API
+│   └── prints/                  # Prints do dashboard, da API e da coleta
 └── pages/
     ├── 1_📊_Indicadores_Climaticos.py
     ├── 2_📰_Noticias_e_Raspagem.py
@@ -176,7 +260,7 @@ Usei os dois recursos do Streamlit para o dashboard não refazer trabalho à toa
 | Página 4 (Análise com IA) | Classificação de cada título | `st.cache_data` por 1 hora: o mesmo título não é classificado duas vezes |
 | Página 4 (Análise com IA) | Resultado da análise de um texto e panorama de todas as notícias | `st.session_state`, com um botão "Limpar análises guardadas" |
 
-Medição no meu computador (06/12/2026): o panorama de 14 notícias levou **1,6 s** na primeira vez e **0,0 s** na segunda. Apertar F5 no navegador reinicia a sessão e zera o `session_state`, o que é o comportamento normal do Streamlit.
+Medição no meu computador (06/12/2026): o panorama de 14 notícias levou **entre 1,5 s e 1,6 s** na primeira vez (duas medições) e **0,0 s** na segunda. Apertar F5 no navegador reinicia a sessão e zera o `session_state`, o que é o comportamento normal do Streamlit.
 
 ---
 
@@ -286,6 +370,7 @@ Para o professor testar, deixei o passo a passo local acima, que funciona sem co
 - [`docs/crisp_dm.md`](docs/crisp_dm.md) - as seis fases do CRISP-DM e as iterações do projeto
 - [`docs/escolha_modelo.md`](docs/escolha_modelo.md) - escolha do modelo de sentimento
 - [`docs/relatorio_final.md`](docs/relatorio_final.md) - modelo de resumo, engenharia de prompt, testes e limitações
+- [`docs/prints/`](docs/prints/) - prints do dashboard, da API e da coleta
 
 ---
 
